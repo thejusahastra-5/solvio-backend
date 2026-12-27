@@ -1,11 +1,11 @@
-# SOLVIO Backend
+﻿# SOLVIO Backend
 
-**SOLVIO — Every Need. One Platform.**
+**SOLVIO â€” Every Need. One Platform.**
 
 Java Spring Boot + Spring Security (JWT) + Spring Data JPA + MySQL (`solvio_db`) backend powering SOLVIO.
 
 ## Prerequisites
-- Java 17+
+- Java 25 LTS
 - MySQL 8.0+ (`solvio_db` schema)
 - Maven Wrapper (`.\mvnw.cmd` on Windows, `./mvnw` on Linux/macOS)
 
@@ -31,3 +31,4 @@ Java Spring Boot + Spring Security (JWT) + Spring Data JPA + MySQL (`solvio_db`)
 - **Payment Readiness**: Set `PAYMENT_GATEWAY_PROVIDER`, `PAYMENT_KEY_ID`, `PAYMENT_KEY_SECRET`, `PAYMENT_CURRENCY` when connecting a live payment gateway. No card numbers are stored or processed directly by SOLVIO.
 
 See `c:\sts\solvio-frontend\DEPLOYMENT.md` and `c:\sts\solvio-frontend\API_DOCS.md` for full deployment instructions and endpoint contracts.
+
