@@ -79,7 +79,7 @@ public class ComplaintController {
                 complaintId,
                 request.getStatus(),
                 request.getResolution(),
-                authentication != null ? authentication.getName() : "ADMIN"
+                authentication.getName()
         );
 
         return ResponseEntity.ok(updatedComplaint);

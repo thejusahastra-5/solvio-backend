@@ -41,12 +41,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        System.out.println("REQUEST METHOD: " + request.getMethod());
-        System.out.println("REQUEST URI: " + request.getRequestURI());
-        System.out.println("AUTH HEADER PRESENT: " + (authHeader != null));
-        System.out.println("BEARER TOKEN PRESENT: "
-                + (authHeader != null && authHeader.startsWith("Bearer ")));
-
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -55,7 +49,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
 
         try {
-
             String email = jwtService.extractEmail(token);
 
             if (email == null || email.isBlank()) {
@@ -68,13 +61,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(email);
 
-                if (!jwtService.isTokenValid(token, email)) {
-                    sendUnauthorized(response);
-                    return;
-                }
-
-                // Block inactive accounts using existing JWT tokens
-                if (!userDetails.isEnabled()) {
+                if (!jwtService.isTokenValid(token, email)
+                        || !userDetails.isEnabled()) {
                     sendUnauthorized(response);
                     return;
                 }
@@ -93,18 +81,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
-
-                System.out.println("AUTHENTICATED EMAIL: " + email);
-                System.out.println("JWT AUTHENTICATION SUCCESS");
-                System.out.println("USER AUTHORITIES: "
-                        + userDetails.getAuthorities());
             }
 
         } catch (JwtException | IllegalArgumentException |
                  UsernameNotFoundException ex) {
-
-            System.out.println("JWT AUTHENTICATION FAILED: "
-                    + ex.getClass().getSimpleName());
 
             SecurityContextHolder.clearContext();
             sendUnauthorized(response);

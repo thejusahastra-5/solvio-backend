@@ -45,3 +45,6 @@ build/
 .settings/
 .springBeans
 .sts4-cache
+
+# Local safety backups
+*.backup

@@ -33,4 +33,5 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
             BigDecimal maxPrice
     );
 
+    List<Listing> findByUser_EmailIgnoreCase(String email);
 }

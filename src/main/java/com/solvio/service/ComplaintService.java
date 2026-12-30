@@ -180,6 +180,12 @@ public class ComplaintService {
 
         String updatedStatus = status.toUpperCase();
 
+        if (resolution != null && resolution.length() > 500) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Resolution cannot exceed 500 characters");
+        }
+
         if ("RESOLVED".equals(updatedStatus) && (resolution == null || resolution.isBlank())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Resolution details are required");
         }

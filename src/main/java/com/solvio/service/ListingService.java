@@ -171,15 +171,12 @@ public class ListingService {
     @Transactional(readOnly = true)
     public List<ListingResponse> getListingsByUser(String email) {
 
-        User user = userRepository.findByEmail(email)
+        userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new RuntimeException("User not found"));
 
-        return listingRepository.findAll()
+        return listingRepository.findByUser_EmailIgnoreCase(email)
                 .stream()
-                .filter(listing ->
-                        listing.getUser().getUserId()
-                                .equals(user.getUserId()))
                 .map(this::convertToResponse)
                 .collect(Collectors.toList());
     }
