@@ -1,3 +1,4 @@
+
 package com.solvio.config;
 
 import java.util.Arrays;
@@ -96,6 +97,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers(HttpMethod.OPTIONS, "/**")
+                    .permitAll()
+
+                // Public health check for deployment monitoring
+                .requestMatchers(HttpMethod.GET, "/healthz")
                     .permitAll()
 
                 .requestMatchers("/error")
